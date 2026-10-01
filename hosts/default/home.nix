@@ -58,7 +58,9 @@ in
           # pkgs.cherry-studio # LLM client with MCP support
           pkgs.usbview # USB viewer for Linux
           pkgs.keet # P2P Chat app
-          pkgs.libresprite # Pixel art app
+          # pkgs.libresprite # Pixel art app
+          pkgs.krita # Art App
+          pkgs.aseprite # Pixel art app
           pkgs.tiled # Pixel art map
           pkgs.pixieditor # Editor for 2D needs
 
