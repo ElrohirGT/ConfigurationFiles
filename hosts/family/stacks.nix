@@ -50,6 +50,11 @@ in {
         # };
         # db.passwordFile = config.sops.secrets."immich/db_password".path;
         db.passwordFile = "${secrets}/immich_db_password";
+        containers = {
+          immich-server.alloy.enable = true;
+          immich-machine-learning.alloy.enable = true;
+          immich-db.alloy.enable = true;
+        };
       };
 
       monitoring = {
@@ -79,6 +84,10 @@ in {
         #   passwordFile = config.sops.secrets."paperless/db_password".path;
         # };
         db.passwordFile = "${secrets}/paperless_db_password";
+        containers = {
+          paperless.alloy.enable = true;
+          paperless-db.alloy.enable = true;
+        };
       };
     };
   };
