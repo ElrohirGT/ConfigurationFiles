@@ -1,4 +1,8 @@
-{config, ...}: let
+{
+  config,
+  lib,
+  ...
+}: let
   secrets = "${config.home.homeDirectory}/secrets";
 in {
   # imports = [
@@ -53,6 +57,7 @@ in {
         grafana.settings = {
           server.http_port = 3030; # Currently 3000 is for homepage!
         };
+        containers.grafana.port = lib.mkForce 3030;
       };
 
       paperless = {

@@ -1,7 +1,6 @@
 # Edit this configuration file to define what should be installed on
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
 {
   config,
   pkgs,
@@ -9,14 +8,12 @@
   inputs,
   pkgs_unstable,
   ...
-}:
-
-{
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      inputs.home-manager.nixosModules.home-manager
-    ];
+}: {
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    inputs.home-manager.nixosModules.home-manager
+  ];
 
   # Boot loader
   boot.loader = {
@@ -102,9 +99,9 @@
   networking.firewall = {
     enable = true;
     # Always allow traffic from your Tailscale network
-    trustedInterfaces = [ config.services.tailscale.interfaceName ];
+    trustedInterfaces = [config.services.tailscale.interfaceName];
     # Allow the Tailscale UDP port through the firewall
-    allowedUDPPorts = [ config.services.tailscale.port ];
+    allowedUDPPorts = [config.services.tailscale.port];
   };
 
   # 2. Force tailscaled to use nftables (Critical for clean nftables-only systems)
@@ -133,13 +130,13 @@
   users.users."losg" = {
     isNormalUser = true;
     description = "Los Galanes";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = ["networkmanager" "wheel"];
     packages = with pkgs; [
       kdePackages.kate
       vim
       zed-editor
       nil
-    #  thunderbird
+      #  thunderbird
     ];
     linger = true;
     autoSubUidGidRange = true;
@@ -166,10 +163,10 @@
   nixpkgs.config.allowUnfree = true;
 
   # Enable Nix Flakes
-  nix.settings.experimental-features = [ "nix-command" "flakes" "pipe-operators"];
+  nix.settings.experimental-features = ["nix-command" "flakes" "pipe-operators"];
 
   # Installing Nix Podman Stacks
-  boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start"=0;
+  boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 0;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
