@@ -40,6 +40,8 @@
     nixpkgs_unstable,
     nixVim,
     nix-formatter-pack,
+    nix-podman-stacks,
+    sops-nix,
     ...
   } @ inputs: let
     forAllSystems = {
