@@ -160,10 +160,10 @@
   nixpkgs.config.allowUnfree = true;
 
   # Enable Nix Flakes
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [ "nix-command" "flakes" "pipe-operators"];
 
   # Installing Nix Podman Stacks
-  net.ipv4.ip_unprivileged_port_start=0
+  boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start"=0;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
