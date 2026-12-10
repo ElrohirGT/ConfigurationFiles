@@ -119,8 +119,12 @@
   boot.initrd.systemd.network.wait-online.enable = false;
 
   # Image viewing
-  services.immich.enable = true;
-  services.immich.port = 2283;
+  services.immich = {
+    enable = true;
+    port = 2283;
+    host = "0.0.0.0";
+    openFirewall = true;
+  };
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
