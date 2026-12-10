@@ -14,7 +14,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "nixos"; # Define your hostname.
+  networking.hostName = "losg"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -74,6 +74,33 @@
     # jack.enable = true;
   };
 
+  # Internal VPN
+  # 1. Enable the service and the firewall
+  services.tailscale.enable = true;
+  networking.nftables.enable = true;
+  networking.firewall = {
+    enable = true;
+    # Always allow traffic from your Tailscale network
+    trustedInterfaces = [ config.services.tailscale.interfaceName ];
+    # Allow the Tailscale UDP port through the firewall
+    allowedUDPPorts = [ config.services.tailscale.port ];
+  };
+
+  # 2. Force tailscaled to use nftables (Critical for clean nftables-only systems)
+  # This avoids the "iptables-compat" translation layer issues.
+  systemd.services.tailscaled.serviceConfig.Environment = [
+    "TS_DEBUG_FIREWALL_MODE=nftables"
+  ];
+
+  # 3. Optimization: Prevent systemd from waiting for network online
+  # (Optional but recommended for faster boot with VPNs)
+  systemd.network.wait-online.enable = false;
+  boot.initrd.systemd.network.wait-online.enable = false;
+
+  # Image viewing
+  services.immich.enable = true;
+  services.immich.port = 2283;
+
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 
@@ -91,9 +118,18 @@
     ];
   };
 
-  # Install firefox.
-  programs.firefox.enable = true;
-  programs.git.enable = true;
+  # Importing home configuration for user losg
+  home-manager = {
+    extraSpecialArgs = {
+      inherit inputs;
+    };
+    # useGlobalPkgs = true;
+    # useUserPackages = true;
+    users = {
+      "losg" = import ./home.nix;
+    };
+    backupFileExtension = "backup";
+  };
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
