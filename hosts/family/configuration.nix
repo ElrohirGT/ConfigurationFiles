@@ -119,12 +119,12 @@
   boot.initrd.systemd.network.wait-online.enable = false;
 
   # Image viewing
-  services.immich = {
-    enable = true;
-    port = 2283;
-    host = "0.0.0.0";
-    openFirewall = true;
-  };
+  # services.immich = {
+  #   enable = true;
+  #   port = 2283;
+  #   host = "0.0.0.0";
+  #   openFirewall = true;
+  # };
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
@@ -161,6 +161,9 @@
 
   # Enable Nix Flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  # Installing Nix Podman Stacks
+  net.ipv4.ip_unprivileged_port_start=0
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).

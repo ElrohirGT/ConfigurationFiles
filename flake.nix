@@ -23,6 +23,16 @@
       # url = "github:nix-community/nixvim/nixos-23.11";
       # inputs.nixpkgs.follows = "nixpkgs_unstable";
     };
+
+    # Home server
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-podman-stacks = {
+      url = "github:Tarow/nix-podman-stacks/v0.21.0"; # Currently this version needs NixOS 26.05
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -73,7 +83,11 @@
         };
       };
       modules = [
+        sops-nix.homeManagerModules.sops
+        nix-podman-stacks.homeModules.nps
         ./hosts/family/configuration.nix
+        # ./hosts/family/sops.nix # No security for now :3
+        ./hosts/family/stacks.nix
       ];
     };
 
