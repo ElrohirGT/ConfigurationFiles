@@ -18,6 +18,19 @@
       inputs.home-manager.nixosModules.home-manager
     ];
 
+  # Boot loader
+  boot.loader = {
+    grub = {
+      enable = true;
+      device = "nodev"; # "nodev" is used for UEFI
+      efiSupport = true;
+      configurationLimit = 3;
+      useOSProber = true;
+      # theme = ./grubThemes/xenia;
+      # splashImage = ./grubThemes/xenia/xenia_draft.png;
+    };
+    efi.canTouchEfiVariables = true;
+  };
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
