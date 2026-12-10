@@ -141,6 +141,8 @@
       nil
     #  thunderbird
     ];
+    linger = true;
+    autoSubUidGidRange = true;
   };
 
   # Importing home configuration for user losg
@@ -150,8 +152,12 @@
     };
     # useGlobalPkgs = true;
     # useUserPackages = true;
-    users = {
-      "losg" = import ./home.nix;
+    users."losg" = {
+      imports = [
+        inputs.nix-podman-stacks.homeModules.nps
+        ./home.nix
+        ./stacks.nix
+      ];
     };
     backupFileExtension = "backup";
   };

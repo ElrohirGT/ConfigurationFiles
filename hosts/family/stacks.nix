@@ -1,18 +1,18 @@
 {config, ...}: {
-  imports = [
-    ({lib, ...}: {
-      options.services.podman.containers = lib.mkOption {
-        type = lib.types.attrsOf (
-          lib.types.submodule ({...}: {
-            extraConfig.Unit = {
-              Wants = ["sops-nix.service"];
-              After = ["sops-nix.service"];
-            };
-          })
-        );
-      };
-    })
-  ];
+  # imports = [
+  #   ({lib, ...}: {
+  #     options.services.podman.containers = lib.mkOption {
+  #       type = lib.types.attrsOf (
+  #         lib.types.submodule ({...}: {
+  #           extraConfig.Unit = {
+  #             Wants = ["sops-nix.service"];
+  #             After = ["sops-nix.service"];
+  #           };
+  #         })
+  #       );
+  #     };
+  #   })
+  # ];
 
   config.nps = {
     hostIP4Address = "0.0.0.0";

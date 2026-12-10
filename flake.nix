@@ -85,11 +85,11 @@
         };
       };
       modules = [
-        sops-nix.homeManagerModules.sops
-        nix-podman-stacks.homeModules.nps
+        # sops-nix.homeManagerModules.sops
+        # nix-podman-stacks.homeModules.nps
         ./hosts/family/configuration.nix
         # ./hosts/family/sops.nix # No security for now :3
-        ./hosts/family/stacks.nix
+        # ./hosts/family/stacks.nix
       ];
     };
 
