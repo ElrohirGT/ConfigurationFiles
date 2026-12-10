@@ -59,6 +59,24 @@
     in
       nixvimPkgs.makeNixvimWithModule nixVimModule;
   in {
+    nixosConfigurations.losg = let
+      system = "x86_64-linux";
+    in
+    nixpkgs.lib.nixosSystem {
+      specialArgs = {
+        inherit inputs;
+        pkgs_unstable = import nixpkgs_unstable {
+          localSystem = system;
+          config = {
+            allowUnfree = true;
+          };
+        };
+      };
+      modules = [
+        ./hosts/family/configuration.nix
+      ];
+    };
+
     nixosConfigurations.elrohirgt = let
       system = "x86_64-linux";
     in
