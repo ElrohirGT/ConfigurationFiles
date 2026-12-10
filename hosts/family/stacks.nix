@@ -1,4 +1,6 @@
-{config, ...}: {
+{config, ...}: let
+  secrets = "${config.home.homeDirectory}/secrets";
+in {
   # imports = [
   #   ({lib, ...}: {
   #     options.services.podman.containers = lib.mkOption {
@@ -43,12 +45,19 @@
         #   clientSecretHash = "$pbkdf2-sha512$310000$CmFYHZTQ0aMd9P/RaFJjrw$7Mht0oY97PDzdLP6GbEKB1dZ1ZQeL66TjrfhjyV0sWOtGKDxkyTcUFfIEh/bzPKM2Bs4.BCmZZWkYiKZ2E0T5Q";
         # };
         # db.passwordFile = config.sops.secrets."immich/db_password".path;
+        db.passwordFile = "${secrets}/immich_db_password";
       };
 
-      monitoring.enable = true;
+      monitoring = {
+        enable = true;
+        grafana.settings = {
+          server.http_port = 3030; # Currently 3000 is for homepage!
+        };
+      };
 
       paperless = {
         enable = true;
+        adminProvisioning.enable = false;
         # adminProvisioning = {
         #   username = "admin";
         #   email = "admin@example.com";
@@ -60,9 +69,11 @@
         #   clientSecretHash = "$pbkdf2-sha512$310000$wUGniL1V/2bHarMRgE4GQQ$NeJhO.8afkZ7aYJQ5l9f5FfDwFp8dE8PWevkUYdvxP69zieO1kdEIX4xe2UCQvLsAd7pWmwwQgyypbkXQya7FQ";
         # };
         # secretKeyFile = config.sops.secrets."paperless/secret_key".path;
+        secretKeyFile = "${secrets}/paperless_secret_key";
         # db = {
         #   passwordFile = config.sops.secrets."paperless/db_password".path;
         # };
+        db.passwordFile = "${secrets}/paperless_db_password";
       };
     };
   };
