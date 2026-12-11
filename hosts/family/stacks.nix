@@ -89,6 +89,27 @@ in {
           paperless-db.alloy.enable = true;
         };
       };
+
+      adventurelog = {
+        enable = true;
+        secretKeyFile = "${secrets}/adventurelog_secret_key";
+        db.passwordFile = "${secrets}/adventurelog_db_password";
+        adminProvisioning.enable = false;
+        # adminProvisioning = {
+        #   username = "admin";
+        #   email = "admin@example.com";
+        #   passwordFile = config.sops.secrets."adventurelog/admin_password".path;
+        # };
+        # oidc = {
+        #   registerClient = true;
+        #   clientSecretHash = "$pbkdf2-sha512$...";
+        # };
+        containers = {
+          adventurelog-backend.alloy.enable = true;
+          adventurelog-db.alloy.enable = true;
+          adventurelog-web.alloy.enable = true;
+        };
+      };
     };
   };
 }
