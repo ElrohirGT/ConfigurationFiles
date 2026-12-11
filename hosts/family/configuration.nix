@@ -168,6 +168,9 @@
   # Installing Nix Podman Stacks
   boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 0;
 
+  # Enable KDE Partition Manager
+  programs.partition-manager.enable = true;
+
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   # environment.systemPackages = with pkgs; [
