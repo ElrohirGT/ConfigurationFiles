@@ -21,7 +21,7 @@ in {
   # ];
 
   config.nps = {
-    hostIP4Address = "0.0.0.0";
+    hostIP4Address = "losg";
     hostUid = 1000;
     storageBaseDir = "${config.home.homeDirectory}/stacks";
     externalStorageBaseDir = "${config.home.homeDirectory}/external";
@@ -107,7 +107,7 @@ in {
         containers = {
           adventurelog-backend = {
             alloy.enable = true;
-            ports = lib.mkForce ["0.0.0.0:8100:8000"];
+            ports = lib.mkForce ["losg:8100:8000"];
             environment = {
               FRONTEND_URL = lib.mkForce "http://losg:3100";
               PUBLIC_URL = lib.mkForce "http://losg:8100";
@@ -117,7 +117,7 @@ in {
           adventurelog-db.alloy.enable = true;
           adventurelog-web = {
             alloy.enable = true;
-            ports = lib.mkForce ["0.0.0.0:3100:3000"];
+            ports = lib.mkForce ["losg:3100:3000"];
             environment = {
               ORIGIN = lib.mkForce "http://losg:3100";
             };
