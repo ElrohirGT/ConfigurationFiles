@@ -105,9 +105,15 @@ in {
         #   clientSecretHash = "$pbkdf2-sha512$...";
         # };
         containers = {
-          adventurelog-backend.alloy.enable = true;
+          adventurelog-backend = {
+            alloy.enable = true;
+            ports = lib.mkForce ["0.0.0.0:8100:8000"];
+          };
           adventurelog-db.alloy.enable = true;
-          adventurelog-web.alloy.enable = true;
+          adventurelog-web = {
+            alloy.enable = true;
+            ports = lib.mkForce ["0.0.0.0:3100:3000"];
+          };
         };
       };
     };
