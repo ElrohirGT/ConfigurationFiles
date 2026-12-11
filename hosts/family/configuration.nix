@@ -173,10 +173,27 @@
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
-  # environment.systemPackages = with pkgs; [
-  #   vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #   wget
-  # ];
+  environment.systemPackages = [
+    pkgs.mergerfs # For merging 2+ disks into one.
+  ];
+
+  systemd.tmpfiles.rules = [
+    "d /srv/pool 0755 losg users -" # branch on the root disk
+    "d /data/pool 0755 losg users -" # branch on the /data disk
+    "d /mnt/media 0755 losg users -" # mount point for the merged view
+  ];
+  fileSystems."/mnt/media" = {
+    device = "/srv/pool:/data/pool";
+    fsType = "fuse.mergerfs";
+    options = [
+      "allow_other" # so your rootless podman user can read it
+      "use_ino"
+      "cache.files=off"
+      "dropcacheonclose=true"
+      "category.create=mfs" # new files go to the disk with the most free space
+      "moveonenospc=true" # if a disk fills up mid-write, retry on another
+    ];
+  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

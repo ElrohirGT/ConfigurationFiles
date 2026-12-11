@@ -24,7 +24,8 @@ in {
     hostIP4Address = "losg";
     hostUid = 1000;
     storageBaseDir = "${config.home.homeDirectory}/stacks";
-    externalStorageBaseDir = "${config.home.homeDirectory}/external";
+    externalStorageBaseDir = "/mnt/media";
+    # mediaStorageBaseDir = "/mnt/media";
 
     stacks = {
       # blocky = {
