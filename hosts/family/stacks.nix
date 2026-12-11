@@ -94,12 +94,12 @@ in {
         enable = true;
         secretKeyFile = "${secrets}/adventurelog_secret_key";
         db.passwordFile = "${secrets}/adventurelog_db_password";
-        adminProvisioning.enable = false;
-        # adminProvisioning = {
-        #   username = "admin";
-        #   email = "admin@example.com";
-        #   passwordFile = config.sops.secrets."adventurelog/admin_password".path;
-        # };
+        # adminProvisioning.enable = false;
+        adminProvisioning = {
+          username = "losg";
+          email = "losgalanesdonis@gmail.com";
+          passwordFile = "${secrets}/adventurelog_admin_password";
+        };
         # oidc = {
         #   registerClient = true;
         #   clientSecretHash = "$pbkdf2-sha512$...";
