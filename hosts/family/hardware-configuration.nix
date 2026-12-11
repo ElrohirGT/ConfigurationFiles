@@ -27,6 +27,10 @@
     fsType = "vfat";
     options = ["fmask=0077" "dmask=0077"];
   };
+  fileSystems."/data" = {
+    device = "/dev/disk/by-uuid/51bed82b-563d-434c-80c7-885bbb4b9f66";
+    fsType = "ext4";
+  };
 
   swapDevices = [];
 
