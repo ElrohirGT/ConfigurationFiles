@@ -108,11 +108,19 @@ in {
           adventurelog-backend = {
             alloy.enable = true;
             ports = lib.mkForce ["0.0.0.0:8100:8000"];
+            environment = {
+              FRONTEND_URL = lib.mkForce "http://losg:3100";
+              PUBLIC_URL = lib.mkForce "http://losg:8100";
+              CSRF_TRUSTED_ORIGINS = lib.mkForce "http://losg:3100,http://losg:8100";
+            };
           };
           adventurelog-db.alloy.enable = true;
           adventurelog-web = {
             alloy.enable = true;
             ports = lib.mkForce ["0.0.0.0:3100:3000"];
+            environment = {
+              ORIGIN = lib.mkForce "http://losg:3100";
+            };
           };
         };
       };
