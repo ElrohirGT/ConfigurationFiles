@@ -161,7 +161,7 @@
     pkgs.man-pages
     pkgs_unstable.zed-editor
     pkgs_unstable.godot
-    pkgs.segger-jlink
+    # pkgs.segger-jlink # needed for Quetzal-2
     pkgs.arduino-ide
     pkgs.arduino-cli
   ];
