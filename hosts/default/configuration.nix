@@ -30,6 +30,8 @@
     };
     efi.canTouchEfiVariables = true;
   };
+  boot.loader.efi.efiSysMountPoint = "/boot/efi";
+
   # boot.loader.systemd-boot = {
   #   enable = true;
   #   configurationLimit = 2;

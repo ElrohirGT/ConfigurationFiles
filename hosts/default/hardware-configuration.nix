@@ -21,7 +21,7 @@
     fsType = "ext4";
   };
 
-  fileSystems."/boot" = {
+  fileSystems."/boot/efi" = {
     device = "/dev/disk/by-uuid/1B42-C81C";
     fsType = "vfat";
     options = ["fmask=0077" "dmask=0077"];
