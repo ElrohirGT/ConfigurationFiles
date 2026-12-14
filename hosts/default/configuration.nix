@@ -136,7 +136,7 @@
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.segger-jlink.acceptLicense = true;
+  # nixpkgs.config.segger-jlink.acceptLicense = true; # Needed for Quetzal-2
 
   # Nix and Nix Store options
   nix.settings = {
@@ -166,7 +166,7 @@
     pkgs.arduino-cli
   ];
 
-  services.udev.packages = [pkgs.segger-jlink];
+  # services.udev.packages = [pkgs.segger-jlink]; # Needed for Quetzal-2
 
   # Enables the Nix ld to run packages not compiled for NixOS.
   programs.nix-ld.enable = true;
@@ -202,7 +202,7 @@
   # This openssl package is required by nixos 23.05 but is marked as insecure.
   nixpkgs.config.permittedInsecurePackages = [
     #"openssl-1.1.1u"
-    "segger-jlink-qt4-874"
+    # "segger-jlink-qt4-874"
     "electron-19.1.9"
     "electron-24.8.6"
     "electron-25.9.0"
