@@ -33,5 +33,6 @@
     ./languages/js_ts.nix
     ./languages/python.nix
     ./languages/dhall.nix
+    ./languages/yaml.nix
   ];
 }
