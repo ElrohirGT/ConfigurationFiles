@@ -82,6 +82,7 @@ in {
         containers = {
           tandoor = {
             alloy.enable = true;
+            ports = lib.mkForce ["0.0.0.0:3300:80"];
             extraEnv = {
               # https://docs.tandoor.dev/system/configuration/#default-permissions
               SOCIAL_DEFAULT_ACCESS = 1;
@@ -97,6 +98,12 @@ in {
         secretKeyFile = "${secrets}/outline_secret";
         utilsSecretFile = "${secrets}/outline_utils_secret";
         db.passwordFile = "${secrets}/outline_db_password";
+        containers = {
+          outline = {
+            alloy.enable = true;
+            ports = lib.mkForce ["0.0.0.0:3200:3000"];
+          };
+        };
       };
 
       excalidash = {
