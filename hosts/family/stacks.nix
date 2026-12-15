@@ -66,28 +66,46 @@ in {
         containers.grafana.port = lib.mkForce 3030;
       };
 
-      paperless = {
+      omnitools = {
         enable = true;
-        adminProvisioning.enable = false;
-        # adminProvisioning = {
-        #   username = "admin";
-        #   email = "admin@example.com";
-        #   passwordFile = config.sops.secrets."paperless/admin_password".path;
-        # };
-        # oidc = {
-        #   enable = true;
-        #   clientSecretFile = config.sops.secrets."paperless/authelia_client_secret".path;
-        #   clientSecretHash = "$pbkdf2-sha512$310000$wUGniL1V/2bHarMRgE4GQQ$NeJhO.8afkZ7aYJQ5l9f5FfDwFp8dE8PWevkUYdvxP69zieO1kdEIX4xe2UCQvLsAd7pWmwwQgyypbkXQya7FQ";
-        # };
-        # secretKeyFile = config.sops.secrets."paperless/secret_key".path;
-        secretKeyFile = "${secrets}/paperless_secret_key";
-        # db = {
-        #   passwordFile = config.sops.secrets."paperless/db_password".path;
-        # };
-        db.passwordFile = "${secrets}/paperless_db_password";
         containers = {
-          paperless.alloy.enable = true;
-          paperless-db.alloy.enable = true;
+          omnitools.alloy.enable = true;
+        };
+      };
+
+      tandoor = {
+        enable = true;
+
+        secretKeyFile = "${secrets}/tandoor_secret";
+        db.passwordFile = "${secrets}/tandoor_db_password";
+
+        containers = {
+          tandoor = {
+            alloy.enable = true;
+            extraEnv = {
+              # https://docs.tandoor.dev/system/configuration/#default-permissions
+              SOCIAL_DEFAULT_ACCESS = 1;
+              SOCIAL_DEFAULT_GROUP = "user";
+            };
+          };
+        };
+      };
+
+      outline = {
+        enable = true;
+
+        secretKeyFile = "${secrets}/outline_secret";
+        utilsSecretFile = "${secrets}/outline_utils_secret";
+        db.passwordFile = "${secrets}/outline_db_password";
+      };
+
+      excalidash = {
+        enable = true;
+        jwtSecretFile = "${secrets}/excalidash_jwt";
+        csrfSecretFile = "${secrets}/excalidash_csrf";
+        containers = {
+          excalidash.alloy.enable = true;
+          excalidash-backend.alloy.enable = true;
         };
       };
 
