@@ -82,7 +82,7 @@ in {
         containers = {
           tandoor = {
             alloy.enable = true;
-            ports = lib.mkForce ["0.0.0.0:3300:80"];
+            ports = lib.mkForce ["0.0.0.0:3300:8080"];
             extraEnv = {
               # https://docs.tandoor.dev/system/configuration/#default-permissions
               SOCIAL_DEFAULT_ACCESS = 1;
