@@ -160,6 +160,7 @@ in {
             port = lib.mkForce "8100:80";
             ports = lib.mkForce ["0.0.0.0:8100:80"];
             environment = {
+              GOOGLE_MAPS_API_KEY.fromFile = "${secrets}/adventurelog_googlemaps_key";
               FRONTEND_URL = lib.mkForce "http://losg:3100";
               PUBLIC_URL = lib.mkForce "http://losg:8100";
               CSRF_TRUSTED_ORIGINS = lib.mkForce "http://losg:3100,http://losg:8100,http://losg:2283";
