@@ -45,6 +45,32 @@
   # Set your time zone.
   time.timeZone = "America/Guatemala";
 
+  # Automatic turn off/on
+  systemd.services.scheduled-poweroff = {
+    description = "Set RTC wake alarm and power off";
+    serviceConfig.Type = "oneshot";
+    script = ''
+      # Next occurrence of 07:00
+      wake=$(date -d "07:00" +%s)
+      if [ "$wake" -le "$(date +%s)" ]; then
+        wake=$(date -d "tomorrow 07:00" +%s)
+      fi
+
+      ${pkgs.util-linux}/bin/rtcwake -m no -t "$wake"
+      systemctl poweroff
+    '';
+  };
+
+  services.displayManager.autoLogin = {
+    enable = true;
+    user = "losg";
+  };
+
+  systemd.timers.scheduled-poweroff = {
+    wantedBy = ["timers.target"];
+    timerConfig.OnCalendar = "*-*-* 22:00:00";
+  };
+
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
