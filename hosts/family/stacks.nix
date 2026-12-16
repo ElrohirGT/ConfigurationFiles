@@ -42,11 +42,13 @@ in {
 
       homepage = {
         enable = true;
-        extraEnv = {
-          HOMEPAGE_ALLOWED_HOSTS = lib.mkForce "losg";
-        };
         containers = {
-          homepage.port = lib.mkForce "80:3000";
+          homepage = {
+            extraEnv = {
+              HOMEPAGE_ALLOWED_HOSTS = lib.mkForce "losg";
+            };
+            port = lib.mkForce "80:3000";
+          };
         };
       };
 
@@ -160,7 +162,7 @@ in {
             environment = {
               FRONTEND_URL = lib.mkForce "http://losg:3100";
               PUBLIC_URL = lib.mkForce "http://losg:8100";
-              CSRF_TRUSTED_ORIGINS = lib.mkForce "http://losg:3100,http://losg:8100,http://losg:2283";
+              CSRF_TRUSTED_ORIGINS = lib.mkForce "losg";
             };
           };
           adventurelog-db.alloy.enable = true;
