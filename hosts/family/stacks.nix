@@ -40,7 +40,12 @@ in {
 
       socket-proxy.enable = true;
 
-      homepage.enable = true;
+      homepage = {
+        enable = true;
+        containers = {
+          homepage.port = "80:3000";
+        };
+      };
 
       immich = {
         enable = true;
@@ -69,7 +74,10 @@ in {
       omnitools = {
         enable = true;
         containers = {
-          omnitools.alloy.enable = true;
+          omnitools = {
+            alloy.enable = true;
+            port = "3000:80";
+          };
         };
       };
 
