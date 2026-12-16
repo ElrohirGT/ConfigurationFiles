@@ -152,8 +152,8 @@ in {
         containers = {
           adventurelog-backend = {
             alloy.enable = true;
-            port = lib.mkForce "8100:8000";
-            ports = lib.mkForce ["0.0.0.0:8100:8000"];
+            port = lib.mkForce "8100:80";
+            ports = lib.mkForce ["0.0.0.0:8100:80"];
             environment = {
               FRONTEND_URL = lib.mkForce "http://losg:3100";
               PUBLIC_URL = lib.mkForce "http://losg:8100";
