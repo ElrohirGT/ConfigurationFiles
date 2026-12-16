@@ -43,7 +43,7 @@ in {
       homepage = {
         enable = true;
         containers = {
-          homepage.port = "80:3000";
+          homepage.port = lib.mkForce "80:3000";
         };
       };
 
@@ -76,7 +76,7 @@ in {
         containers = {
           omnitools = {
             alloy.enable = true;
-            port = "3000:80";
+            port = lib.mkForce "3000:80";
           };
         };
       };
