@@ -82,8 +82,9 @@ in {
         containers = {
           tandoor = {
             alloy.enable = true;
-            ports = lib.mkForce ["0.0.0.0:3300:8080"];
+            port = lib.mkForce "3300:80"; # replaces the `ports` line
             extraEnv = {
+              ALLOWED_HOSTS = lib.mkForce "losg"; # hostname only, no port
               # https://docs.tandoor.dev/system/configuration/#default-permissions
               SOCIAL_DEFAULT_ACCESS = 1;
               SOCIAL_DEFAULT_GROUP = "user";
@@ -98,10 +99,11 @@ in {
         secretKeyFile = "${secrets}/outline_secret";
         utilsSecretFile = "${secrets}/outline_utils_secret";
         db.passwordFile = "${secrets}/outline_db_password";
+        extraEnv.FORCE_HTTPS = "false"; # you're serving plain HTTP
         containers = {
           outline = {
             alloy.enable = true;
-            ports = lib.mkForce ["0.0.0.0:3200:3000"];
+            port = lib.mkForce "3200:3000";
           };
         };
       };
