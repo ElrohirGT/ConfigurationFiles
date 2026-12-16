@@ -42,6 +42,9 @@ in {
 
       homepage = {
         enable = true;
+        extraEnv = {
+          HOMEPAGE_ALLOWED_HOSTS = lib.mkForce "losg";
+        };
         containers = {
           homepage.port = lib.mkForce "80:3000";
         };
