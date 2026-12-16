@@ -100,6 +100,14 @@ in {
         utilsSecretFile = "${secrets}/outline_utils_secret";
         db.passwordFile = "${secrets}/outline_db_password";
         extraEnv.FORCE_HTTPS = "false"; # you're serving plain HTTP
+        # extraEnv = {
+        #   SMTP_HOST = "smtp.gmail.com";
+        #   SMTP_PORT = 465;
+        #   SMTP_SECURE = true;
+        #   SMTP_USERNAME = "losgalanesdonis@gmail.com";
+        #   SMTP_PASSWORD.fromFile = "${secrets}/outline_gmail_password";
+        #   SMTP_FROM_EMAIL = "Outline <losgalanesdonis@gmail.com>";
+        # };
         containers = {
           outline = {
             alloy.enable = true;
@@ -112,6 +120,7 @@ in {
         enable = true;
         jwtSecretFile = "${secrets}/excalidash_jwt";
         csrfSecretFile = "${secrets}/excalidash_csrf";
+        extraEnv.AUTH_MODE = "local";
         containers = {
           excalidash.alloy.enable = true;
           excalidash-backend.alloy.enable = true;
@@ -135,6 +144,7 @@ in {
         containers = {
           adventurelog-backend = {
             alloy.enable = true;
+            port = lib.mkForce "8100:8000";
             ports = lib.mkForce ["0.0.0.0:8100:8000"];
             environment = {
               FRONTEND_URL = lib.mkForce "http://losg:3100";
@@ -145,6 +155,7 @@ in {
           adventurelog-db.alloy.enable = true;
           adventurelog-web = {
             alloy.enable = true;
+            port = lib.mkForce "3100:3000";
             ports = lib.mkForce ["0.0.0.0:3100:3000"];
             environment = {
               ORIGIN = lib.mkForce "http://losg:3100";
