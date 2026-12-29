@@ -78,7 +78,8 @@ in {
 
       streaming = {
         enable = true; # Jellyfin, Sonarr, Radarr, Bazarr, qBittorrent, Prowlarr
-        seerr.enable = true; # optional, for media requests
+        maintainerr.enable = true;
+        # seerr.enable = true; # optional, for media requests
       };
 
       qbittorrent = {
