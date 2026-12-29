@@ -76,6 +76,30 @@ in {
         containers.grafana.port = lib.mkForce 3030;
       };
 
+      streaming = {
+        enable = true; # Jellyfin, Sonarr, Radarr, Bazarr, qBittorrent, Prowlarr
+        seerr.enable = true; # optional, for media requests
+      };
+
+      qbittorrent = {
+        gluetun = {
+          enable = false;
+          # vpnProvider = "mullvad"; # change to your provider
+          # wireguardPrivateKeyFile = "${secrets}/wireguard_private_key";
+          # wireguardAddressesFile = "${secrets}/wireguard_addresses"; # if your provider needs it
+        };
+
+        containers = {
+          qbittorrent = {
+            environment.WEBUI_PORT = lib.mkForce 8081;
+            port = lib.mkForce "8081:8081";
+            # ports = lib.mkForce []; # it shares Gluetun's network, so publish there
+          };
+          # also stops publishing Gluetun's HTTP proxy (8888) to your LAN
+          # gluetun.ports = lib.mkForce ["8081:8081"];
+        };
+      };
+
       omnitools = {
         enable = true;
         containers = {
