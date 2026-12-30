@@ -29,8 +29,12 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # nix-podman-stacks = {
+    #   url = "github:Tarow/nix-podman-stacks/v0.21.0"; # Currently this version needs NixOS 26.05
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
     nix-podman-stacks = {
-      url = "github:Tarow/nix-podman-stacks/v0.21.0"; # Currently this version needs NixOS 26.05
+      url = "github:ElrohirGT/nix-podman-stacks";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -74,24 +78,24 @@
     nixosConfigurations.losg = let
       system = "x86_64-linux";
     in
-    nixpkgs.lib.nixosSystem {
-      specialArgs = {
-        inherit inputs;
-        pkgs_unstable = import nixpkgs_unstable {
-          localSystem = system;
-          config = {
-            allowUnfree = true;
+      nixpkgs.lib.nixosSystem {
+        specialArgs = {
+          inherit inputs;
+          pkgs_unstable = import nixpkgs_unstable {
+            localSystem = system;
+            config = {
+              allowUnfree = true;
+            };
           };
         };
+        modules = [
+          # sops-nix.homeManagerModules.sops
+          # nix-podman-stacks.homeModules.nps
+          ./hosts/family/configuration.nix
+          # ./hosts/family/sops.nix # No security for now :3
+          # ./hosts/family/stacks.nix
+        ];
       };
-      modules = [
-        # sops-nix.homeManagerModules.sops
-        # nix-podman-stacks.homeModules.nps
-        ./hosts/family/configuration.nix
-        # ./hosts/family/sops.nix # No security for now :3
-        # ./hosts/family/stacks.nix
-      ];
-    };
 
     nixosConfigurations.elrohirgt = let
       system = "x86_64-linux";
